@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Promise Day ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #2c003e, #ff4e88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* intro screen */
+.intro {
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+.intro h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: white;
+    color: #ff4e88;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffe6ef;
+    transform: scale(1.05);
+}
+
+/* hidden promise container */
+.container {
+    display: none;
+    position: absolute;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 750px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+/* glow background */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    animation: glow 8s linear infinite;
+}
+
+@keyframes glow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* entry animations */
+.animate-img {
+    animation: slideIn 1.2s ease forwards;
+}
+
+.animate-title {
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.animate-text {
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+img {
+    width: 420px;
+    max-width: 90%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+h2 {
+    font-size: 36px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="yehhh.mp3" type="audio/mpeg">
+</audio>
+
+<!-- intro screen -->
+<div class="intro" id="intro">
+    <h1>Happy Promise Day Baal ❤️</h1>
+    <button onclick="start()">Click for my promise</button>
+</div>
+
+<!-- promise container -->
+<div class="container" id="promise">
+    <img id="img" src="promise.gif">
+
+    <h2 id="title">My Promise</h2>
+
+    <p id="text">
+        I promise to protect your heart like it is my own,  
+        to listen to your silence when words are heavy,  
+        to stay when the world feels uncertain,  
+        and to love you in ways that grow deeper with time.  
+        <br><br>
+        Not just today… not just in moments of happiness…  
+        but in every version of tomorrow.  
+        <br><br>
+        I may not be perfect,
+        but my love for you is real and steady.
+        Being with you makes life feel calmer and brighter,
+        like everything is finally in the right place.
+       <br><br>
+        I don’t need grand promises —
+        I just want to grow beside you,
+        care for you,
+        and keep choosing you every single day.
+        That is the love I want to give you, always.
+        <br><br>
+        and give me promise in reply ki manuuchi ladoo nehmi hasat rahil...
+    </p>
+</div>
+
+<script>
+function start() {
+    document.getElementById("intro").style.display = "none";
+    let promise = document.getElementById("promise");
+    promise.style.display = "block";
+
+    document.getElementById("img").classList.add("animate-img");
+    document.getElementById("title").classList.add("animate-title");
+    document.getElementById("text").classList.add("animate-text");
+
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
+
